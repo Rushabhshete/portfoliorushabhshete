@@ -1,10 +1,7 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import './globals.css';
-
-const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
 
 export const metadata: Metadata = {
   title: 'Rushabh Shete | Neo-Brutalism Portfolio',
@@ -18,7 +15,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={spaceGrotesk.className}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        />
+      </head>
+      <body className="font-sans">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <SmoothScroll>{children}</SmoothScroll>
         </ThemeProvider>
