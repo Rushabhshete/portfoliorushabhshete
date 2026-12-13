@@ -15,6 +15,15 @@ const navLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
+const navigateTo = (href: string) => {
+  const target = document.querySelector(href);
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  window.location.assign(`/${href}`);
+};
+
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -41,7 +50,10 @@ export function Navbar() {
           {/* Logo */}
           <a
             href="#home"
-            onClick={(e) => { e.preventDefault(); document.querySelector('#home')?.scrollIntoView({ behavior: 'smooth' }); }}
+            onClick={(event) => {
+              event.preventDefault();
+              navigateTo("#home");
+            }}
             className="border-4 border-black bg-neo-secondary px-4 py-1.5 hover:rotate-2 hover:-translate-y-1 transition-transform cursor-pointer shadow-neo-sm"
           >
             <span className="font-black uppercase text-black tracking-tighter text-xl">RS</span>
@@ -56,7 +68,7 @@ export function Navbar() {
                     href={link.href}
                     onClick={(e) => {
                       e.preventDefault();
-                      document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' });
+                      navigateTo(link.href);
                     }}
                     className="px-3 py-1.5 rounded-none border-2 border-transparent hover:border-black dark:hover:border-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-150"
                   >
@@ -108,7 +120,7 @@ export function Navbar() {
                     onClick={(e) => {
                       e.preventDefault();
                       setIsOpen(false);
-                      document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' });
+                      navigateTo(link.href);
                     }}
                     className="block px-4 py-3 border-4 border-black transition-all bg-white/90 text-black hover:bg-neo-accent hover:text-white backdrop-blur-sm"
                   >

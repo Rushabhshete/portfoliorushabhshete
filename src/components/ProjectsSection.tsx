@@ -166,7 +166,7 @@ export function ProjectsSection() {
               </div>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a
-                  href="#sanjay-realty-case-study"
+                  href="/projects/sanjay-realty"
                   className="inline-flex min-h-12 items-center justify-center border-4 border-black bg-black px-5 py-3 text-center text-sm font-black uppercase tracking-wider text-white shadow-neo-sm transition-transform hover:-translate-y-0.5"
                 >
                   Read case study <ArrowRight className="ml-2 h-5 w-5" />
@@ -186,7 +186,7 @@ export function ProjectsSection() {
             </div>
           </div>
 
-          <div id="sanjay-realty-case-study" className="mt-10 scroll-mt-24 border-t-2 border-black pt-7 sm:mt-12 sm:border-t-4 sm:pt-9">
+          <div className="mt-10 border-t-2 border-black pt-7 sm:mt-12 sm:border-t-4 sm:pt-9">
             <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">The work, at a glance</h3>
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="border-2 border-black bg-white p-4">

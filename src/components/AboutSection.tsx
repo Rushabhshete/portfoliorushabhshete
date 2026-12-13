@@ -13,16 +13,18 @@ function HighlightLine({ children, color, direction }: { children: React.ReactNo
   });
 
   const backgroundSize = useTransform(scrollYProgress, [0, 1], ["0% 100%", "100% 100%"]);
+  const sweepPosition = direction === "ltr" ? "left bottom" : "right bottom";
 
   return (
-    <motion.span 
-      ref={ref} 
+    <motion.span
+      ref={ref}
       style={{
-        backgroundImage: `linear-gradient(to ${direction === "ltr" ? "right" : "left"}, ${color} 100%, transparent 0%)`,
+        backgroundImage: `linear-gradient(177deg, transparent 5%, ${color} 9% 82%, transparent 87%)`,
         backgroundRepeat: "no-repeat",
-        backgroundPosition: direction === "ltr" ? "left" : "right",
+        backgroundPosition: sweepPosition,
         backgroundSize,
-        padding: "2px 4px",
+        borderRadius: "0.12em",
+        padding: "0 0.12em",
         display: "inline",
         boxDecorationBreak: "clone",
         WebkitBoxDecorationBreak: "clone"
@@ -57,7 +59,7 @@ export function AboutSection() {
 
           <p className="text-lg sm:text-xl md:text-2xl font-bold leading-relaxed mb-6">
             Full Stack Developer with nearly 3 years of experience building{" "}
-            <HighlightLine direction="ltr" color="#FFFFFF">scalable, production-grade applications</HighlightLine>{" "}
+            <HighlightLine direction="ltr" color="#FFD93D">scalable, production-grade applications</HighlightLine>{" "}
             using React.js, Next.js, Spring Boot, and MySQL.
           </p>
           <p className="text-lg sm:text-xl md:text-2xl font-bold leading-relaxed mb-6">

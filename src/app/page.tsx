@@ -6,6 +6,7 @@ import { AboutSection } from "@/components/AboutSection";
 import { SkillsSection } from "@/components/SkillsSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { AsciiPortraitSection } from "@/components/AsciiPortraitSection";
 import { PlaygroundSection } from "@/components/PlaygroundSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
@@ -66,6 +67,12 @@ export default function Home() {
       <div className="section-dotted relative">
         <FloatingShape className="w-12 h-12 bg-neo-secondary rotate-12 top-20 right-10 hidden lg:block" />
         <ProjectsSection />
+      </div>
+
+      <ZigzagDivider />
+
+      <div className="relative overflow-hidden">
+        <AsciiPortraitSection />
       </div>
 
       <ZigzagDivider />
